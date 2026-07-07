@@ -40,6 +40,10 @@ button {
   cursor: pointer;
   transition: 0.3s ease-in;
 }
+jk:hover{
+text-decoration:underline;
+text-decoration-color: #191a23;
+}
 
 input {
   outline: none;
@@ -617,7 +621,7 @@ footer {
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-around;
 }
 
 .team_members_profile-container .profile_card {
@@ -676,7 +680,7 @@ footer {
 }
 
 .profile_card_top .profile_card_top_icon {
-  background-color: var(--black);
+  /* background-color: var(--black); */
   align-self: flex-start;
   padding: 10px;
   border-radius: 50%;
@@ -693,7 +697,7 @@ footer {
 .profile_card_bottom {
   display: flex;
   align-items: flex-start;
-  padding: 1rem 0;
+  padding: 1.3rem 0;
 }
 
 .profile_card_bottom p {
@@ -1015,7 +1019,15 @@ footer {
   display: flex;
   align-items: center;
 }
+.footer_top_logo {
+  display: flex;
+  align-items: center;
+}
 
+.footer_top_logo img {
+  height: auto;
+  width: 200px;
+}
 .footer_top {
   justify-content: space-between;
 }

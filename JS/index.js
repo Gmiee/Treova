@@ -3,7 +3,7 @@
 /* VARIABLES */
 // for header scroll display
 let lastScrollY = window.scrollY;
-
+emailjs.init("uZ1KYvXxsIdftvRCa");
 //for mobile menu
 const menuIcon = document.querySelector("#hamburger_menu");
 const navListElement = document.querySelector("#list");
@@ -130,29 +130,56 @@ contactForm.addEventListener("submit", function (e) {
   const email = document.getElementById("email").value.trim();
   const message = document.getElementById("message").value.trim();
 
-  let isValid = true;
-
-  // Validates if name, email, and message are not empty; returns true/false
   const isNameValid = showError(name, nameError, "Name cannot be blank");
   const isEmailValid = showError(email, emailError, "Valid email is required", validateEmail);
   const isMessageValid = showError(message, msgError, "Message is required");
 
-  isValid = isNameValid && isEmailValid && isMessageValid;
-
-  if (!isValid) return;
+  if (!(isNameValid && isEmailValid && isMessageValid)) return;
 
   showLoading(formWrapper, "#000");
 
-  // after 2secs, displays confirmation message
-  const capitalizedNames = name
-    .split(" ")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
-    .join(" ");
+  emailjs.send(
+    "service_46rf23l",
+    "template_xoum21h",
+    {
+      name: name,
+      email: email,
+      message: message,
+    }
+  )
+  .then(() => {
+    const capitalizedNames = name
+      .split(" ")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+      .join(" ");
 
-  setTimeout(() => {
-    formWrapper.innerHTML = `<p class="confirmation_message">Hi <span style="color: #000; border: 5px solid #b9ff66; padding: 5px 1rem">${capitalizedNames}</span> <br><br> Your message has been sent successfully!</p>`;
-  }, 2000);
+    formWrapper.innerHTML = `
+      <p class="confirmation_message">
+        Hi <span style="color:#000;border:5px solid #b9ff66;padding:5px 1rem;">
+          ${capitalizedNames}
+        </span>
+        <br><br>
+        Your message has been sent successfully!
+      </p>`;
+  })
+  .catch((err) => {
+    console.error("Email send error:", err);
+    formWrapper.innerHTML = `
+      <p class="error_message">
+        Failed to send your message. Please try again later.
+      </p>`;
+  });
 });
+//   // after 2secs, displays confirmation message
+//   const capitalizedNames = name
+//     .split(" ")
+//     .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+//     .join(" ");
+
+//   setTimeout(() => {
+//     formWrapper.innerHTML = `<p class="confirmation_message">Hi <span style="color: #000; border: 5px solid #b9ff66; padding: 5px 1rem">${capitalizedNames}</span> <br><br> Your message has been sent successfully!</p>`;
+//   }, 2000);
+// });
 
 // Footer Newsletter Functionality
 newsletterForm.addEventListener("submit", function (e) {
