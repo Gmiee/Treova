@@ -19,6 +19,9 @@ const contactUs = document.querySelector("#contact-us");
 // for scroll reveal handling
 const clientRow = document.querySelector(".client_row");
 
+// for swiper carousel guard
+const swiperContainer = document.querySelector(".swiper");
+
 // for work process accordion setup
 const wpAccordionTop = document.querySelectorAll(".box-top");
 
@@ -59,42 +62,47 @@ window.addEventListener("scroll", () => {
 });
 
 // Mobile Menu Toggle
-menuIcon.addEventListener("click", function (e) {
-  e.stopPropagation();
-  this.classList.toggle("open");
+if (menuIcon && navListElement) {
+  menuIcon.addEventListener("click", function (e) {
+    e.stopPropagation();
+    this.classList.toggle("open");
 
-  if (menuIcon.classList.contains("open")) {
-    navListElement.classList.add("menu_open");
-    setDocOverFlow(true);
-  } else {
-    navListElement.classList.remove("menu_open");
-    setDocOverFlow(false);
-  }
-});
-// check for change in screen width, then close menu if open
-window.addEventListener("resize", function () {
-  if (menuIcon.classList.contains("open")) {
-    navListElement.classList.remove("menu_open");
-    menuIcon.classList.remove("open");
-    setDocOverFlow(false);
-  }
-});
-// check for clicks oustide the navigation area to close menu
-document.addEventListener("click", function (e) {
-  if (screenWidth >= 500 && screenWidth <= 1055) {
     if (menuIcon.classList.contains("open")) {
-      if (!navListElement.contains(e.target) && e.target !== menuIcon) {
-        navListElement.classList.remove("menu_open");
-        menuIcon.classList.remove("open");
-        setDocOverFlow(false);
+      navListElement.classList.add("menu_open");
+      setDocOverFlow(true);
+    } else {
+      navListElement.classList.remove("menu_open");
+      setDocOverFlow(false);
+    }
+  });
+
+  // check for change in screen width, then close menu if open
+  window.addEventListener("resize", function () {
+    if (menuIcon.classList.contains("open")) {
+      navListElement.classList.remove("menu_open");
+      menuIcon.classList.remove("open");
+      setDocOverFlow(false);
+    }
+  });
+
+  // check for clicks outside the navigation area to close menu
+  document.addEventListener("click", function (e) {
+    if (screenWidth >= 500 && screenWidth <= 1055) {
+      if (menuIcon.classList.contains("open")) {
+        if (!navListElement.contains(e.target) && e.target !== menuIcon) {
+          navListElement.classList.remove("menu_open");
+          menuIcon.classList.remove("open");
+          setDocOverFlow(false);
+        }
       }
     }
-  }
-});
+  });
+}
+
 // when mobile menu link is clicked, close menu
 navLinks.forEach((link) => {
   link.addEventListener("click", () => {
-    if (menuIcon.classList.contains("open")) {
+    if (menuIcon && menuIcon.classList.contains("open")) {
       navListElement.classList.remove("menu_open");
       menuIcon.classList.remove("open");
       setDocOverFlow(false);
@@ -103,73 +111,84 @@ navLinks.forEach((link) => {
 });
 
 // Request/Book Button Click
-// when request button is clicked, scrolls to contact us section, and closes mobile menu if open
-requestQuoteBtn.addEventListener("click", function () {
-  if (menuIcon.classList.contains("open")) {
-    navListElement.classList.remove("menu_open");
-    menuIcon.classList.remove("open");
-    setDocOverFlow(false);
+if (contactUs) {
+  if (requestQuoteBtn) {
+    requestQuoteBtn.addEventListener("click", function () {
+      if (menuIcon && menuIcon.classList.contains("open")) {
+        navListElement.classList.remove("menu_open");
+        menuIcon.classList.remove("open");
+        setDocOverFlow(false);
+      }
+
+      showContactUs();
+    });
   }
 
-  showContactUs();
-});
-// two event listeners; scrolls below to contact us section when clicked
-bookConsultBtn.addEventListener("click", function () {
-  showContactUs();
-});
+  if (bookConsultBtn) {
+    bookConsultBtn.addEventListener("click", function () {
+      showContactUs();
+    });
+  }
 
-getProposalBtn.addEventListener("click", function () {
-  showContactUs();
-});
+  if (getProposalBtn) {
+    getProposalBtn.addEventListener("click", function () {
+      showContactUs();
+    });
+  }
+}
+
 
 // Contact Us Form Functionality
-contactForm.addEventListener("submit", function (e) {
-  e.preventDefault();
+if (contactForm) {
+  contactForm.addEventListener("submit", function (e) {
+    e.preventDefault();
 
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const message = document.getElementById("message").value.trim();
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
 
-  const isNameValid = showError(name, nameError, "Name cannot be blank");
-  const isEmailValid = showError(email, emailError, "Valid email is required", validateEmail);
-  const isMessageValid = showError(message, msgError, "Message is required");
+    const isNameValid = showError(name, nameError, "Name cannot be blank");
+    const isEmailValid = showError(email, emailError, "Valid email is required", validateEmail);
+    const isMessageValid = showError(message, msgError, "Message is required");
 
-  if (!(isNameValid && isEmailValid && isMessageValid)) return;
+    if (!(isNameValid && isEmailValid && isMessageValid)) return;
 
-  showLoading(formWrapper, "#000");
+    showLoading(formWrapper, "#000");
 
-  emailjs.send(
-    "service_46rf23l",
-    "template_xoum21h",
-    {
-      name: name,
-      email: email,
-      message: message,
-    }
-  )
-  .then(() => {
-    const capitalizedNames = name
-      .split(" ")
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
-      .join(" ");
+    emailjs.send(
+      "service_46rf23l",
+      "template_xoum21h",
+      {
+        name: name,
+        email: email,
+        message: message,
+      }
+    )
+      .then(() => {
+        const capitalizedNames = name
+          .split(" ")
+          .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+          .join(" ");
 
-    formWrapper.innerHTML = `
-      <p class="confirmation_message">
-        Hi <span style="color:#000;border:5px solid #b9ff66;padding:5px 1rem;">
-          ${capitalizedNames}
-        </span>
-        <br><br>
-        Your message has been sent successfully!
-      </p>`;
-  })
-  .catch((err) => {
-    console.error("Email send error:", err);
-    formWrapper.innerHTML = `
-      <p class="error_message">
-        Failed to send your message. Please try again later.
-      </p>`;
+        formWrapper.innerHTML = `
+          <p class="confirmation_message">
+            Hi <span style="color:#000;border:5px solid #b9ff66;padding:5px 1rem;">
+              ${capitalizedNames}
+            </span>
+            <br><br>
+            Your message has been sent successfully!
+          </p>`;
+      })
+      .catch((err) => {
+        console.error("Email send error:", err);
+        formWrapper.innerHTML = `
+          <p class="error_message">
+            Failed to send your message. Please try again later.
+          </p>`;
+      });
   });
-});
+}
+
 //   // after 2secs, displays confirmation message
 //   const capitalizedNames = name
 //     .split(" ")
@@ -182,65 +201,74 @@ contactForm.addEventListener("submit", function (e) {
 // });
 
 // Footer Newsletter Functionality
-newsletterForm.addEventListener("submit", function (e) {
-  e.preventDefault();
+if (newsletterForm) {
+  newsletterForm.addEventListener("submit", function (e) {
+    e.preventDefault();
 
-  const email = document.getElementById("newsletter_email").value.trim();
+    const email = document.getElementById("newsletter_email").value.trim();
 
-  let isValid = true;
+    let isValid = true;
 
-  const onErrorCallback = function () {
-    userEmailWrapper.style.marginTop = "1.2rem"; // ensures the email input is in the same line with the submit button
-  };
+    const onErrorCallback = function () {
+      userEmailWrapper.style.marginTop = "1.2rem"; // ensures the email input is in the same line with the submit button
+    };
 
-  // Validates if email is in correct format or not empty; returns true/false
-  const isEmailValid = showError(email, newsletterError, "Valid email is required", validateEmail, onErrorCallback);
+    // Validates if email is in correct format or not empty; returns true/false
+    const isEmailValid = showError(email, newsletterError, "Valid email is required", validateEmail, onErrorCallback);
 
-  isValid = isEmailValid;
+    isValid = isEmailValid;
 
-  if (!isValid) return;
+    if (!isValid) return;
 
-  newsletterForm.innerHTML = "";
+    newsletterForm.innerHTML = "";
 
-  showLoading(newsletterForm, "#fff");
+    showLoading(newsletterForm, "#fff");
 
-  // after 2secs, displays confirmation message
-  setTimeout(() => {
-    newsletterForm.innerHTML = `<p class="confirmation_message" style="color: #fff; text-align: center;">You have successfully subscribed!</p>`;
-  }, 2000);
-});
+    // after 2secs, displays confirmation message
+    setTimeout(() => {
+      newsletterForm.innerHTML = `<p class="confirmation_message" style="color: #fff; text-align: center;">You have successfully subscribed!</p>`;
+    }, 2000);
+  });
+}
+
 
 /* BACK TO TOP */
-window.onscroll = function () {
-  if (document.body.scrollTop > 2000 || document.documentElement.scrollTop > 2000) {
-    backToTopButton.style.display = "block";
-  } else {
-    backToTopButton.style.display = "none";
-  }
-};
-backToTopButton.addEventListener("click", function () {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth",
+if (backToTopButton) {
+  window.onscroll = function () {
+    if (document.body.scrollTop > 2000 || document.documentElement.scrollTop > 2000) {
+      backToTopButton.style.display = "block";
+    } else {
+      backToTopButton.style.display = "none";
+    }
+  };
+
+  backToTopButton.addEventListener("click", function () {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
   });
-});
+}
 
 /* SCROLL HANDLING */
 
 // for client scroll
-window.addEventListener("scroll", function () {
-  const scrollPosition = this.scrollY;
+if (clientRow) {
+  window.addEventListener("scroll", function () {
+    const scrollPosition = this.scrollY;
 
-  const speed = 0.15;
+    const speed = 0.15;
 
-  const translateValue = scrollPosition * speed;
+    const translateValue = scrollPosition * speed;
 
-  if (this.innerWidth <= 500) {
-    clientRow.style.transform = "translate(0)";
-  } else {
-    clientRow.style.transform = `translateX(-${translateValue}px)`;
-  }
-});
+    if (this.innerWidth <= 500) {
+      clientRow.style.transform = "translate(0)";
+    } else {
+      clientRow.style.transform = `translateX(-${translateValue}px)`;
+    }
+  });
+}
+
 
 /////////////////////
 
@@ -268,32 +296,37 @@ wpAccordionTop.forEach((accordion) => {
 /////////////////////
 
 /* SWIPER CAROUSEL */
-const swiper = new Swiper(".swiper", {
-  slidesPerView: "auto",
-  spaceBetween: 50,
-  centeredSlides: true,
-  initialSlide: 1,
-  spaceBetween: 50,
+let swiper;
+if (swiperContainer) {
+  swiper = new Swiper(".swiper", {
+    slidesPerView: "auto",
+    spaceBetween: 50,
+    centeredSlides: true,
+    initialSlide: 1,
+    spaceBetween: 50,
 
-  pagination: {
-    el: ".swiper-pagination",
-    clickable: true,
-  },
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+    },
 
-  navigation: {
-    nextEl: ".swiper-button-next",
-    prevEl: ".swiper-button-prev",
-  },
-});
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+  });
 
-swiper.on("transitionEnd", function () {
-  onAuthorVisibility();
-});
+  swiper.on("transitionEnd", function () {
+    onAuthorVisibility();
+  });
+}
 
 /////////////////////
 
 /* FOOTER YEAR */
-footerYear.innerText = new Date().getFullYear();
+if (footerYear) {
+  footerYear.innerText = new Date().getFullYear();
+}
 
 /////////////////////
 
