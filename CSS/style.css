@@ -153,8 +153,8 @@ header .logo a img {
 }
 
 .list_btn {
-  margin-left: 20px;
-  padding: 1rem 2rem;
+  /* margin-left: 20px; */
+  padding: 1rem 1rem;
   cursor: pointer;
   text-transform: none !important;
   border: 1px solid var(--black);
@@ -1422,7 +1422,7 @@ footer .footer_bottom {
   }
 
   .hamburger_menu {
-    position: absolute;
+    position:absolute;
     right: 5rem;
     top: 0;
     margin-top: 1.75rem;
@@ -1468,7 +1468,7 @@ footer .footer_bottom {
     display: flex;
     flex-direction: column;
     background-color: #fff;
-    align-items: flex-start;
+    align-items:center;
     padding: 3rem;
     border-left: 1px solid color-mix(in srgb, #fff 50%, var(--black) 50%);
     animation: slideInFromRight 0.5s ease-out;
@@ -1481,7 +1481,7 @@ footer .footer_bottom {
   }
 
   .list_btn {
-    padding-left: 1.5008px;
+    padding:1rem;
   }
 
   .list_item a {
@@ -1921,6 +1921,21 @@ footer .footer_bottom {
   .card .card_left div:nth-child(1) h4:nth-child(1) {
     position: absolute;
     top: 1rem;
+  }
+
+  .analytics_card .card_left {
+    width: 55%;
+    min-width: 0;
+  }
+
+  .analytics_card .card_left div:nth-child(1) {
+    max-width: 100%;
+  }
+
+  .analytics_card .card_left div:nth-child(1) h4:nth-child(1) {
+    position: static;
+    max-width: 100%;
+    line-height: 1.2;
   }
 
   .card .card_left div:nth-child(2) span {

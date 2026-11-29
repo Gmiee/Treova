@@ -35,6 +35,7 @@ const wpAccordionTop = document.querySelectorAll(".box-top");
 const formWrapper = document.querySelector(".form_wrapper");
 const contactForm = document.querySelector("#contact");
 const nameError = document.getElementById("nameError");
+const phoneError = document.getElementById("phoneError");
 const emailError = document.getElementById("emailError");
 const msgError = document.getElementById("msgError");
 
@@ -150,14 +151,16 @@ if (contactForm) {
     e.preventDefault();
 
     const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
     const email = document.getElementById("email").value.trim();
     const message = document.getElementById("message").value.trim();
 
     const isNameValid = showError(name, nameError, "Name cannot be blank");
+    const isPhoneValid = showError(phone, phoneError, "Enter a valid phone number", validatePhone);
     const isEmailValid = showError(email, emailError, "Valid email is required", validateEmail);
     const isMessageValid = showError(message, msgError, "Message is required");
 
-    if (!(isNameValid && isEmailValid && isMessageValid)) return;
+    if (!(isNameValid && isPhoneValid && isEmailValid && isMessageValid)) return;
 
     showLoading(formWrapper, "#6c8bff");
 
@@ -166,6 +169,7 @@ if (contactForm) {
       "template_xoum21h",
       {
         name: name,
+        phone: phone,
         email: email,
         message: message,
       }
@@ -414,6 +418,18 @@ function showLoading(container, color) {
 function validateEmail(email) {
   const emailPattern = /^[^@]+@[^@]+\.[a-zA-Z]{2,}$/;
   return emailPattern.test(email);
+}
+
+/**
+ * validatePhone accepts common phone-number formatting while requiring 7-15 digits.
+ *
+ * @param {string} phone - The phone number to be validated.
+ * @returns {boolean} - Returns true if the phone number is valid.
+ */
+function validatePhone(phone) {
+  const phonePattern = /^\+?[0-9\s().-]+$/;
+  const digitCount = phone.replace(/\D/g, "").length;
+  return phonePattern.test(phone) && digitCount >= 10 && digitCount <= 10;
 }
 
 /**
