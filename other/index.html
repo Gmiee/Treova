@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="IMAGES/Positivus_Favicon.png" type="image/x-icon" />
+    <link rel="stylesheet" href="CSS/style.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Treova brand theme: loads last so it overrides style.css -->
+    <link rel="stylesheet" href="CSS/theme.css" />
+    <title>Treova - Creative. Digital. AI Powered</title>
+  </head>
+  <body>
+    <header id="header">
+      <div class="logo">
+        <a href="/">
+          <img loading="lazy" src="IMAGES/Treova_logo.png" alt="Treova Logo" />
+        </a>
+      </div>
+
+      <nav class="nav_list_container">
+        <ul id="list">
+          <li class="list_item">
+            <a href="#work-process">about us</a>
+          </li>
+          <li class="list_item">
+            <a href="#services">services</a>
+          </li>
+          <li class="list_item">
+            <a href="#case-studies">use cases</a>
+          </li>
+          <li class="list_item">
+            <a href="#contact-us">pricing</a>
+          </li>
+          <li class="list_item">
+            <a href="#testimonials">blog</a>
+          </li>
+          <li class="list_btn">Request a quote</li>
+        </ul>
+        <div class="hamburger_menu" id="hamburger_menu">
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <section class="hero_left">
+          <span class="hero_badge"><i></i> Creative. Digital. AI Powered</span>
+
+          <h3>Navigating the <span class="gradient_text">digital landscape</span> for success</h3>
+
+          <p>
+            Our digital marketing agency helps businesses grow and succeed online through a range of services including
+            SEO, PPC, social media marketing, and content creation.
+          </p>
+
+          <div class="hero_actions">
+            <button class="hero_button">Book a consultation</button>
+            <button class="hero_button hero_button_ghost" onclick="document.getElementById('case-studies').scrollIntoView()">
+              See our work
+            </button>
+          </div>
+
+          <!-- placeholder numbers: replace with your real ones -->
+          <div class="hero_stats">
+            <div><strong>120+</strong><span>Campaigns launched</span></div>
+            <div><strong>3.5x</strong><span>Average ROI</span></div>
+            <div><strong>98%</strong><span>Client retention</span></div>
+          </div>
+        </section>
+
+        <section class="hero_right">
+          <div class="hero_visual">
+            <svg viewBox="0 0 520 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Treova AI signal illustration">
+              <defs>
+                <linearGradient id="tg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#1f8fff" />
+                  <stop offset="0.55" stop-color="#5b6cff" />
+                  <stop offset="1" stop-color="#9a4dff" />
+                </linearGradient>
+                <radialGradient id="tglow" cx="0.5" cy="0.5" r="0.5">
+                  <stop offset="0" stop-color="#5b6cff" stop-opacity="0.45" />
+                  <stop offset="1" stop-color="#5b6cff" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <circle cx="250" cy="250" r="235" fill="url(#tglow)" />
+              <circle class="orbit" cx="250" cy="250" r="190" fill="none" stroke="rgba(255,255,255,.12)" stroke-dasharray="3 9" />
+              <circle class="orbit orbit_rev" cx="250" cy="250" r="150" fill="none" stroke="rgba(120,140,255,.25)" stroke-dasharray="2 7" />
+
+              <!-- main ring + speech-bubble tail -->
+              <circle cx="250" cy="250" r="105" fill="none" stroke="url(#tg)" stroke-width="30" stroke-linecap="round"
+                stroke-dasharray="590 70" transform="rotate(-60 250 250)" />
+              <path d="M165 325 L118 390 L196 362 Z" fill="url(#tg)" />
+
+              <!-- signal arcs -->
+              <path class="arc a1" d="M308 90 A170 170 0 0 1 414 206" fill="none" stroke="url(#tg)" stroke-width="14" stroke-linecap="round" />
+              <path class="arc a2" d="M329 55 A210 210 0 0 1 450 185" fill="none" stroke="url(#tg)" stroke-width="14" stroke-linecap="round" />
+              <path class="arc a3" d="M352 22 A250 250 0 0 1 484 160" fill="none" stroke="url(#tg)" stroke-width="14" stroke-linecap="round" />
+
+              <text x="250" y="272" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="72"
+                font-weight="700" fill="#fff">AI</text>
+            </svg>
+
+            <div class="chip chip_1"><b>+248%</b> organic traffic</div>
+            <div class="chip chip_2"><b>4.2x</b> return on ad spend</div>
+            <div class="chip chip_3"><b>24/7</b> AI insights</div>
+          </div>
+        </section>
+      </section>
+
+      <!-- <section class="client_row_container">
+        <div class="client_row">
+          <img src="/IMAGES/amazon_logo.webp" alt="amazon logo" />
+          <img src="/IMAGES/dribble_logo.webp" alt="dribble logo" />
+          <img src="/IMAGES/hubspot_logo.webp" alt="hubspot logo" />
+          <img src="/IMAGES/notion_logo.webp" alt="notion logo" />
+          <img src="/IMAGES/netflix_logo.webp" alt="netflix logo" />
+          <img src="/IMAGES/zoom_logo.webp" alt="zoom logo" />
+        </div>
+      </section> -->
+
+      <section class="services" id="services">
+        <section class="services_top">
+          <h3>Services</h3>
+
+          <p>
+            At our digital marketing agency, we offer a range of services to help businesses grow and succeed online.
+            These services include:
+          </p>
+        </section>
+
+        <section class="services_bottom">
+          <div class="cards_container">
+            <div class="card seo_card">
+              <div class="card_left">
+                <div>
+                  <h4>search engine</h4>
+                  <h4>optimization</h4>
+                </div>
+
+                <div>
+                  <img src="IMAGES/top_right_arrow-green.svg" alt="direction arrow facing top right" />
+                  <span>learn more</span>
+                </div>
+              </div>
+
+              <div class="card_right">
+                <img class="illustration" src="IMAGES/card_illustration_1.svg" alt="card illustration" />
+              </div>
+            </div>
+
+            <div class="card ppc_card">
+              <div class="card_left">
+                <div>
+                  <h4>pay-per-click</h4>
+                  <h4>advertising</h4>
+                </div>
+
+                <div>
+                  <img src="IMAGES/top_right_arrow-green.svg" alt="direction arrow facing top right" />
+                  <span>learn more</span>
+                </div>
+              </div>
+
+              <div class="card_right">
+                <img class="illustration" src="IMAGES/card_illustration_2.svg" alt="card illustration" />
+              </div>
+            </div>
+          </div>
+
+          <div class="cards_container">
+            <div class="card sm_card">
+              <div class="card_left">
+                <div>
+                  <h4>social media</h4>
+                  <h4>marketing</h4>
+                </div>
+
+                <div>
+                  <img src="IMAGES/top_right_arrow.svg" alt="direction arrow facing top right" />
+                  <span>learn more</span>
+                </div>
+              </div>
+
+              <div class="card_right">
+                <img class="illustration" src="IMAGES/card_illustration_3.svg" alt="card illustration" />
+              </div>
+            </div>
+
+            <div class="card email_card">
+              <div class="card_left">
+                <div>
+                  <h4>email</h4>
+                  <h4>marketing</h4>
+                </div>
+
+                <div>
+                  <img src="IMAGES/top_right_arrow-green.svg" alt="direction arrow facing top right" />
+                  <span>learn more</span>
+                </div>
+              </div>
+
+              <div class="card_right">
+                <img class="illustration" src="IMAGES/card_illustration_4.svg" alt="card illustration" />
+              </div>
+            </div>
+          </div>
+
+          <div class="cards_container">
+            <div class="card content_card">
+              <div class="card_left">
+                <div>
+                  <h4>content</h4>
+                  <h4>creation</h4>
+                </div>
+
+                <div>
+                  <img src="IMAGES/top_right_arrow-green.svg" alt="direction arrow facing top right" />
+                  <span>learn more</span>
+                </div>
+              </div>
+
+              <div class="card_right">
+                <img class="illustration" src="IMAGES/card_illustration_5.svg" alt="card illustration" />
+              </div>
+            </div>
+
+            <div class="card analytics_card">
+              <div class="card_left">
+                <div>
+                  <h4>analytics and</h4>
+                  <h4>tracking</h4>
+                </div>
+
+                <div>
+                  <img src="IMAGES/top_right_arrow.svg" alt="direction arrow facing top right" />
+                  <span>learn more</span>
+                </div>
+              </div>
+
+              <div class="card_right">
+                <img class="illustration" src="IMAGES/card_illustration_6.svg" alt="card illustration" />
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="c_t_a">
+        <div class="bg_color"></div>
+        <div class="c_t_a-left">
+          <h3>Let’s make things happen</h3>
+          <p>
+            Contact us today to learn more about how our digital marketing services can help your business grow and
+            succeed online.
+          </p>
+          <button class="c_t_a-btn">Get your free proposal</button>
+        </div>
+
+        <div class="c_t_a-right">
+          <img src="IMAGES/c-t-a-illustration.svg" alt="call to action illustration" />
+        </div>
+      </section>
+
+      <section class="case_studies" id="case-studies">
+        <div class="case_studies_top">
+          <h3>case studies</h3>
+          <p>Explore Real-Life Examples of Our Proven Digital Marketing Success through Our Case Studies</p>
+        </div>
+
+        <div class="case_studies_bottom">
+          <div class="case-studies_bottom-card_container">
+            <div class="case_studies_bottom-card">
+              <p>
+                For a local restaurant, we implemented a targeted PPC campaign that resulted in a 50% increase in
+                website traffic and a 25% increase in sales.
+              </p>
+
+              <div>
+                <span>learn more</span>
+                <img src="IMAGES/top_right_arrow-green.svg" alt="direction arrow facing top right" />
+              </div>
+            </div>
+          </div>
+
+          <div class="case-studies_bottom-card_container">
+            <div class="case_studies_bottom-card">
+              <p>
+                For a B2B software company, we developed an SEO strategy that resulted in a first page ranking for key
+                keywords and a 200% increase in organic traffic.
+              </p>
+
+              <div>
+                <span>learn more</span>
+                <img src="IMAGES/top_right_arrow-green.svg" alt="direction arrow facing top right" />
+              </div>
+            </div>
+          </div>
+
+          <div class="case-studies_bottom-card_container">
+            <div class="case_studies_bottom-card">
+              <p>
+                For a national retail chain, we created a social media marketing campaign that increased followers by
+                25% and generated a 20% increase in online sales.
+              </p>
+
+              <div>
+                <span>learn more</span>
+                <img src="IMAGES/top_right_arrow-green.svg" alt="direction arrow facing top right" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="work_process" id="work-process">
+        <div class="work_process_top">
+          <h3>Our Working Process</h3>
+          <p>Step-by-Step Guide to Achieving Your Business Goals</p>
+        </div>
+
+        <div class="work_process_bottom">
+          <div class="work_process_bottom_box">
+            <div class="box-top">
+              <h3>Consultation</h3>
+              <span>
+                <div class="box-top_bar"></div>
+                <div class="box-top_bar"></div>
+              </span>
+            </div>
+
+            <p class="box-bottom">
+              During the initial consultation, we will discuss your business goals and objectives, target audience, and
+              current marketing efforts. This will allow us to understand your needs and tailor our services to best fit
+              your requirements.
+            </p>
+          </div>
+
+          <div class="work_process_bottom_box">
+            <div class="box-top">
+              <h3>Research and Strategy Development</h3>
+              <span>
+                <div class="box-top_bar"></div>
+                <div class="box-top_bar"></div>
+              </span>
+            </div>
+
+            <p class="box-bottom">
+              During this phase, we conduct in-depth research on your industry, competitors, and target audience. We
+              will develop a customized strategy that aligns with your business goals and objectives to ensure a
+              comprehensive approach to achieving success.
+            </p>
+          </div>
+
+          <div class="work_process_bottom_box">
+            <div class="box-top">
+              <h3>Implementation</h3>
+              <span>
+                <div class="box-top_bar"></div>
+                <div class="box-top_bar"></div>
+              </span>
+            </div>
+
+            <p class="box-bottom">
+              After the strategy is defined, we will move to the implementation phase, where we put the plan into
+              action. This includes executing marketing campaigns, developing content, and utilizing the necessary tools
+              and platforms to drive results for your business.
+            </p>
+          </div>
+
+          <div class="work_process_bottom_box">
+            <div class="box-top">
+              <h3>Monitoring and Optimization</h3>
+              <span>
+                <div class="box-top_bar"></div>
+                <div class="box-top_bar"></div>
+              </span>
+            </div>
+
+            <p class="box-bottom">
+              Once the implementation is underway, we will continuously monitor the performance of all campaigns and
+              initiatives. We analyze data and metrics to ensure everything is performing as expected, making necessary
+              adjustments to optimize results and maximize effectiveness.
+            </p>
+          </div>
+
+          <div class="work_process_bottom_box">
+            <div class="box-top">
+              <h3>Reporting and Communication</h3>
+              <span>
+                <div class="box-top_bar"></div>
+                <div class="box-top_bar"></div>
+              </span>
+            </div>
+
+            <p class="box-bottom">
+              We believe in transparency, which is why we provide regular reports to keep you informed of our progress.
+              During this phase, we communicate our findings, successes, and areas for improvement, ensuring you're
+              always aware of how your business is growing.
+            </p>
+          </div>
+
+          <div class="work_process_bottom_box">
+            <div class="box-top">
+              <h3>Continual Improvement</h3>
+              <span>
+                <div class="box-top_bar"></div>
+                <div class="box-top_bar"></div>
+              </span>
+            </div>
+
+            <p class="box-bottom">
+              Our work doesn’t stop at implementation and reporting. We are committed to continually improving our
+              processes and strategies to keep pace with changes in the market and ensure long-term success for your
+              business. We will adjust and refine our approach based on insights and new opportunities.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="team_members">
+        <div class="team_members_top">
+          <h3>Team</h3>
+          <p>Meet the skilled and experienced team behind our successful digital marketing strategies</p>
+        </div>
+
+        <div class="team_members_bottom">
+          <div class="team_members_profile-container">
+            <div class="profile_container_1" id="profileContainer">
+              <div class="profile_card">
+                <div class="profile_card_top">
+                  <div class="profile_card_top_img">
+                    <!-- <img src="IMAGES/mask.svg" alt="image mask" class="mask" /> -->
+                    <!-- <img src="IMAGES/john_smith.webp" alt="john smith's picture" /> -->
+                  </div>
+
+                  <span>
+                    <div>
+                      <a href="https://linkedin.com/in/jenishkhemnani" target="_blank" rel="noopener noreferrer">
+                    <h4 class="jk">BU</h4>
+                    </a>
+                    </div>
+                    <p class="title">Sales & Operations</p>
+                  </span>
+
+                  <div class="profile_card_top_icon">
+                    <!-- <img src="IMAGES/linkedin_icon.svg" alt="linkedin icon" /> -->
+                  </div>
+                </div>
+
+                <div class="profile_card_bottom">
+                  <p>10+ years of experience in digital marketing. Expertise in SEO, PPC, and content strategy</p>
+                </div>
+              </div>
+
+              <div class="profile_card">
+                <div class="profile_card_top">
+                  <div class="profile_card_top_img">
+                    <!-- <img src="IMAGES/mask.svg" alt="image mask" class="mask" /> -->
+                    <!-- <img src="IMAGES/jane_doe.webp" alt="jane doe's picture" /> -->
+                  </div>
+
+                  <span>
+                    <div>
+                      <a href="https://linkedin.com/in/jenishkhemnani" target="_blank" rel="noopener noreferrer">
+                    <h4 class="jk">JK</h4>
+                    </a>
+                    </div>
+                    <p class="title">Video Editor & Convener</p>
+                  </span>
+
+                  <div class="profile_card_top_icon">
+                    <!-- <img src="IMAGES/linkedin_icon.svg" alt="linkedin icon" /> -->
+                  </div>
+                </div>
+
+                <div class="profile_card_bottom">
+                  <p>
+                    7+ years of experience in project management and team leadership. Strong organizational and
+                    communication skills
+                  </p>
+                </div>
+              </div>
+
+               <div class="profile_card">
+                <div class="profile_card_top">
+                  <div class="profile_card_top_img">
+                    <!-- <img src="IMAGES/mask.svg" alt="image mask" class="mask" /> -->
+                    <!-- <img src="IMAGES/michael_brown.webp" alt="michael brown's picture" /> -->
+                  </div>
+
+                  <span>
+                    <div>
+                      <a href="https://linkedin.com/in/jenishkhemnani" target="_blank" rel="noopener noreferrer">
+                    <h4 class="jk">AK</h4>
+                    </a>
+                    </div>
+                    <p class="title">SEO Specialist</p>
+                  </span>
+
+                  <div class="profile_card_top_icon">
+                    <!-- <img src="IMAGES/linkedin_icon.svg" alt="linkedin icon" /> -->
+                  </div>
+                </div>
+
+                <div class="profile_card_bottom">
+                  <p>
+                    5+ years of experience in SEO and content creation. Proficient in keyword research and on-page
+                    optimization
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- <div class="profile_container_2" id="profileContainer">
+              <div class="profile_card">
+                <div class="profile_card_top">
+                  <div class="profile_card_top_img">
+                    <img loading="lazy" src="IMAGES/mask.svg" alt="image mask" class="mask" />
+                    <img loading="lazy" src="IMAGES/emily_johnson.webp" alt="emily johnson's picture" />
+                  </div>
+
+                  <span>
+                    <h4>Emily Johnson</h4>
+                    <p class="title">PPC Manager</p>
+                  </span>
+
+                  <div class="profile_card_top_icon">
+                    <img loading="lazy" src="IMAGES/linkedin_icon.svg" alt="linkedin icon" />
+                  </div>
+                </div>
+
+                <div class="profile_card_bottom">
+                  <p>
+                    3+ years of experience in paid search advertising. Skilled in campaign management and performance
+                    analysis
+                  </p>
+                </div>
+              </div>
+
+              <div class="profile_card">
+                <div class="profile_card_top">
+                  <div class="profile_card_top_img">
+                    <img loading="lazy" src="IMAGES/mask.svg" alt="image mask" class="mask" />
+                    <img loading="lazy" src="IMAGES/brian_williams.webp" alt="brian williams's picture" />
+                  </div>
+
+                  <span>
+                    <h4>Brian Williams</h4>
+                    <p class="title">Social Media Specialist</p>
+                  </span>
+
+                  <div class="profile_card_top_icon">
+                    <img loading="lazy" src="IMAGES/linkedin_icon.svg" alt="linkedin icon" />
+                  </div>
+                </div>
+
+                <div class="profile_card_bottom">
+                  <p>
+                    4+ years of experience in social media marketing. Proficient in creating and scheduling content,
+                    analyzing metrics, and building engagement
+                  </p>
+                </div>
+              </div>
+
+              <div class="profile_card">
+                <div class="profile_card_top">
+                  <div class="profile_card_top_img">
+                    <img loading="lazy" src="IMAGES/mask.svg" alt="image mask" class="mask" />
+                    <img loading="lazy" src="IMAGES/sarah_kim.webp" alt="sarah kim's picture" />
+                  </div>
+
+                  <span>
+                    <h4>Sarah Kim</h4>
+                    <p class="title">Content Creator</p>
+                  </span>
+
+                  <div class="profile_card_top_icon">
+                    <img loading="lazy" src="IMAGES/linkedin_icon.svg" alt="linkedin icon" />
+                  </div>
+                </div>
+
+                <div class="profile_card_bottom">
+                  <p>
+                    2+ years of experience in writing and editing Skilled in creating compelling, SEO-optimized content
+                    for various industries
+                  </p>
+                </div>
+              </div>
+            </div> -->
+          </div>
+        </div>
+      </section>
+
+      <section class="testimonials" id="testimonials">
+        <div class="testimonials_top">
+          <h3>Testimonials</h3>
+          <p>
+            Hear from Our Satisfied Clients: Read Our Testimonials to Learn More about Our Digital Marketing Services
+          </p>
+        </div>
+
+        <div class="testimonials_bottom">
+          <div class="swiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide swiper_card">
+                <p class="text">
+                  We have been working with Positivus for the past year and have seen a significant increase in website
+                  traffic and leads as a result of their efforts. The team is professional, responsive, and truly cares
+                  about the success of our business. We highly recommend Positivus to any company looking to grow their
+                  online presence.
+                </p>
+
+                <div class="author">
+                  <h4>John Smith</h4>
+                  <p>Marketing Director at XYZ Corp</p>
+                </div>
+              </div>
+
+              <div class="swiper-slide swiper_card">
+                <p class="text">
+                  Working with Positivus has been a game-changer for our online presence. Their expertise and dedication
+                  have helped us increase both our brand visibility and customer engagement. Their team consistently
+                  delivers high-quality results, and we've seen substantial growth in leads.
+                </p>
+
+                <div class="author">
+                  <h4>Emily Rodriguez</h4>
+                  <p>Chief Marketing Officer at TechSolutions Inc.</p>
+                </div>
+              </div>
+
+              <div class="swiper-slide swiper_card">
+                <p class="text">
+                  Since partnering with Positivus, we’ve experienced a significant boost in web traffic and customer
+                  inquiries. Their team is incredibly responsive and knowledgeable, making them a valuable extension of
+                  our marketing department. We highly recommend them to any business looking to expand its digital
+                  footprint.
+                </p>
+
+                <div class="author">
+                  <h4>David Carter</h4>
+                  <p>VP of Business Development at Innovate Corp.</p>
+                </div>
+              </div>
+
+              <div class="swiper-slide swiper_card">
+                <p class="text">
+                  The team at Positivus helped us streamline our digital strategy, leading to a marked improvement in
+                  both traffic and conversion rates. Their dedication and professional approach have made a real
+                  difference in our company’s growth.
+                </p>
+
+                <div class="author">
+                  <h4>Sophia Lee</h4>
+                  <p>CEO at GlobalTrade Networks</p>
+                </div>
+              </div>
+
+              <div class="swiper-slide swiper_card">
+                <p class="text">
+                  Positivus has played a crucial role in our online success. Their data-driven approach and clear
+                  communication helped us achieve new levels of engagement with our customers. We’ve seen impressive
+                  returns from their marketing efforts and couldn’t be more pleased with the results.
+                </p>
+
+                <div class="author">
+                  <h4>Michael Thompson</h4>
+                  <p>Managing Director at BrightFuture Enterprises</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-pagination"></div>
+
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact_us">
+        <div class="contact_us_top">
+          <h3>Contact Us</h3>
+          <p>Connect with Us: Let's Discuss Your Digital Marketing Needs</p>
+        </div>
+
+        <section class="contact_us_bottom" id="contact-us">
+          <div class="form_wrapper">
+            <form class="contact_us_form" id="contact">
+              <div class="checklist">
+                <label for="sayHi">
+                  <input type="radio" name="options" id="sayHi" value="Say Hi" />
+                  <span class="custom_radio"></span>
+                  Say Hi
+                </label>
+
+                <label for="getQuote">
+                  <input type="radio" name="options" id="getQuote" value="Get a Quote" checked aria-checked="true" />
+                  <span class="custom_radio"></span>
+                  Get a Quote
+                </label>
+              </div>
+
+              <div class="form_inputs">
+                <div class="input_wrapper">
+                  <label for="name">Name*</label>
+                  <input type="text" name="name" id="name" placeholder="Name" />
+                  <p class="error_message" id="nameError"></p>
+                </div>
+
+                <div class="input_wrapper">
+                  <label for="email">Email*</label>
+                  <input type="email" name="email" id="email" placeholder="Email" />
+                  <p class="error_message" id="emailError"></p>
+                </div>
+
+                <div class="input_wrapper">
+                  <label for="message">Message*</label>
+                  <textarea name="message" id="message" placeholder="Message" maxlength="500"></textarea>
+                  <p class="error_message" id="msgError"></p>
+                </div>
+
+                <button type="submit">Send Message</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="image_wrapper">
+            <img src="IMAGES/Illustration_2.svg" alt="contact form illustration" />
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer_top">
+        <div class="footer_top_logo">
+          <img loading="lazy" src="IMAGES/Treova_logo.png" alt="Treova Logo" />
+        </div>
+
+        <nav class="footer_nav_list_container">
+          <ul class="footer_nav_list">
+            <li class="footer_nav_list-list_item">
+              <a href="#work-process">about us</a>
+            </li>
+            <li class="footer_nav_list-list_item">
+              <a href="#services">services</a>
+            </li>
+            <li class="footer_nav_list-list_item">
+              <a href="#case-studies">use cases</a>
+            </li>
+            <li class="footer_nav_list-list_item">
+              <a href="#contact-us">pricing</a>
+            </li>
+            <li class="footer_nav_list-list_item">
+              <a href="#testimonials">blog</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="footer_social_icons">
+          <a href="https://www.linkedin.com/company/treova/" target="_blank" rel="noopener noreferrer">
+            <img src="IMAGES/linkedin_logo.svg" alt="LinkedIn icon" loading="lazy" />
+          </a>
+          <a href="https://www.instagram.com/treova_marketing/" target="_blank" rel="noopener noreferrer">
+            <img src="IMAGES/instagram_logo.svg" alt="Instagram icon" loading="lazy" />
+          </a>
+          <!-- <a href="https://twitter.com/treova" target="_blank" rel="noopener noreferrer">
+            <img src="IMAGES/twitter_logo.svg" alt="Twitter icon" loading="lazy" />
+          </a> -->
+        </div>
+      </div>
+
+      <div class="footer_middle">
+        <div class="footer_address">
+          <div>
+            <h3>Contact us:</h3>
+          </div>
+
+          <div class="address_wrapper">
+            <span class="email_address">Email: <a href="mailto:jenishk@zohomail.in">jenishk@zohomail.in</a></span>
+            <span class="phone_num">Phone: <a href="tel:+91-9510553908">+91-9510553908</a></span>
+            <span class="location">
+              <span>Address: 1234 Main St</span>
+              <span>Moonstone City, Stardust State 12345</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="newsletter_sub">
+          <div class="newsletter_form_wrapper" id="newsletter_form_wrapper">
+            <form id="newsletter">
+              <div class="newsletter_email_input_wrapper" id="newsletter_email_input_wrapper">
+                <input type="email" placeholder="Email" name="email" id="newsletter_email" />
+                <p class="error_message" id="newsletter_error"></p>
+              </div>
+              <input type="submit" value="Subscribe to news" />
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer_bottom">
+        <div class="copyright">
+          <p>© <span id="year">2026</span> Treova. All Rights Reserved.</p>
+          <a class="privacy_policy" href="privacy-policy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </footer>
+
+    <button id="backToTop" title="Go to top">↑ Top</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <script src="JS/index.js"></script>
+    <script src="JS/gsap.js"></script>
+  </body>
+</html>

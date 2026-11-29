@@ -25,6 +25,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const btn = section.querySelector("button");
 
     const heroImg = section.querySelector(".hero_right");
+    // new hero extras (badge, button group, stats) so they fade with the rest of the hero
+    const heroBadge = section.querySelector(".hero_badge");
+    const heroActions = section.querySelector(".hero_actions") || btn;
+    const heroStats = section.querySelector(".hero_stats");
 
     const clientRow = section.querySelector(".client_row");
 
@@ -47,7 +51,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Hero Section Animations:
     // if the current section is the hero section, & the screenWidth is > 900, apply the animation based on the current section; else, apply based on each of the current section's child elements.
-    if (heading === section.querySelector(".hero_left h3") && subTitle === section.querySelector(".hero_left p")) {
+    // (the null checks stop the empty .hero_right section from matching null === null)
+    if (
+      heading &&
+      subTitle &&
+      heading === section.querySelector(".hero_left h3") &&
+      subTitle === section.querySelector(".hero_left p")
+    ) {
       if (isLargeScreen) {
         const heroTl = tl(section, { start: "15%", end: "+=300" });
 
@@ -55,12 +65,17 @@ document.addEventListener("DOMContentLoaded", function () {
           .to(heading, { opacity: 0, translateY: "-100px", ease: "expo.in", duration: 0.5 })
           .to(subTitle, { opacity: 0, translateX: "-100px", ease: "expo.in" }, "<")
           .to(heroImg, { opacity: 0, translateX: "100px", ease: "expo.in", duration: 0.5 })
-          .to(btn, { opacity: 0, translateY: "100px", ease: "expo.in" });
+          .to(heroActions, { opacity: 0, translateY: "100px", ease: "expo.in" });
+
+        if (heroBadge) heroTl.to(heroBadge, { opacity: 0, translateY: "-100px", ease: "expo.in" }, "<");
+        if (heroStats) heroTl.to(heroStats, { opacity: 0, translateY: "100px", ease: "expo.in" }, "<");
       } else {
         tl(heading).to(heading, { opacity: 0, translateY: "-100px", ease: "expo.inOut", duration: 0.5 });
         tl(subTitle).to(subTitle, { opacity: 0, translateY: "-100px", ease: "expo.inOut", duration: 0.5 });
         tl(heroImg).to(heroImg, { opacity: 0, translateY: "-100px", ease: "expo.inOut", duration: 0.5 });
-        tl(btn).to(btn, { opacity: 0, translateY: "-100px", ease: "expo.inOut" });
+        tl(heroActions).to(heroActions, { opacity: 0, translateY: "-100px", ease: "expo.inOut" });
+        if (heroBadge) tl(heroBadge).to(heroBadge, { opacity: 0, translateY: "-100px", ease: "expo.inOut" });
+        if (heroStats) tl(heroStats).to(heroStats, { opacity: 0, translateY: "-100px", ease: "expo.inOut" });
       }
     } else {
       // General Section Animations

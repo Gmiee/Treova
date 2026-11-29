@@ -4,6 +4,12 @@
 // for header scroll display
 let lastScrollY = window.scrollY;
 emailjs.init("uZ1KYvXxsIdftvRCa");
+
+// EmailJS ids. The newsletter reuses your contact template so it works right away;
+// to get a separate "new subscriber" email, create a second template in EmailJS
+// and paste its id into NEWSLETTER_TEMPLATE_ID.
+const EMAILJS_SERVICE_ID = "service_46rf23l";
+const NEWSLETTER_TEMPLATE_ID = "template_xoum21h";
 //for mobile menu
 const menuIcon = document.querySelector("#hamburger_menu");
 const navListElement = document.querySelector("#list");
@@ -153,7 +159,7 @@ if (contactForm) {
 
     if (!(isNameValid && isEmailValid && isMessageValid)) return;
 
-    showLoading(formWrapper, "#000");
+    showLoading(formWrapper, "#6c8bff");
 
     emailjs.send(
       "service_46rf23l",
@@ -172,7 +178,7 @@ if (contactForm) {
 
         formWrapper.innerHTML = `
           <p class="confirmation_message">
-            Hi <span style="color:#000;border:5px solid #b9ff66;padding:5px 1rem;">
+            Hi <span style="color:#fff;border:2px solid #6c8bff;border-radius:10px;padding:5px 1rem;">
               ${capitalizedNames}
             </span>
             <br><br>
@@ -224,10 +230,20 @@ if (newsletterForm) {
 
     showLoading(newsletterForm, "#fff");
 
-    // after 2secs, displays confirmation message
-    setTimeout(() => {
-      newsletterForm.innerHTML = `<p class="confirmation_message" style="color: #fff; text-align: center;">You have successfully subscribed!</p>`;
-    }, 2000);
+    // sends you an email through EmailJS (same service as the contact form)
+    emailjs
+      .send(EMAILJS_SERVICE_ID, NEWSLETTER_TEMPLATE_ID, {
+        name: "Newsletter Subscriber",
+        email: email,
+        message: `New newsletter subscription from: ${email}`,
+      })
+      .then(() => {
+        newsletterForm.innerHTML = `<p class="confirmation_message" style="color: #fff; text-align: center;">You have successfully subscribed!</p>`;
+      })
+      .catch((err) => {
+        console.error("Newsletter send error:", err);
+        newsletterForm.innerHTML = `<p class="error_message" style="text-align: center;">Something went wrong. Please try again later.</p>`;
+      });
   });
 }
 

@@ -3,6 +3,7 @@
 :root {
   --black: #191a23;
   --lime-green: #b9ff66;
+  /* --lime-green: #b9ff66; */
   --card-bg-grey: #f3f3f3;
   --dark-grey: #292a32;
 }
@@ -32,6 +33,7 @@ body {
   width: 100%;
   min-height: 100vh;
   overflow-x: hidden;
+  background: #fff;
 }
 
 button {
@@ -361,6 +363,19 @@ footer {
 
 .card .card_right {
   align-self: center;
+}
+
+.email_card .card_right {
+  flex: 0 1 45%;
+  min-width: 0;
+}
+
+.email_card .card_right .illustration {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  mix-blend-mode:difference;
 }
 
 .seo_card,
