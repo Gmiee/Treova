@@ -10,6 +10,38 @@ emailjs.init("uZ1KYvXxsIdftvRCa");
 // and paste its id into NEWSLETTER_TEMPLATE_ID.
 const EMAILJS_SERVICE_ID = "service_46rf23l";
 const NEWSLETTER_TEMPLATE_ID = "template_xoum21h";
+
+// Google Sheet web app URL (from Apps Script > Deploy > Web app). Paste it here.
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbxz8ikqosnMlg-eFQzJFSYDed0NEv5N-3wsg_h79SDwUeaaM_dFDDasdVq5J9wt9cQBkw/exec";
+
+/**
+ * Saves a row into the Google Sheet through the Apps Script web app.
+ * @param {string} sheet - "Contacts" or "Newsletter" (tab name in the sheet).
+ * @param {Object} data - Fields to save.
+ */
+function sendToSheet(sheet, data) {
+  if (!SHEET_URL || SHEET_URL.startsWith("PASTE_")) {
+    return Promise.reject(new Error("SHEET_URL is not set in index.js"));
+  }
+  // URL-encoded body + no-cors avoids the browser's CORS preflight, which Apps Script can't answer
+  return fetch(SHEET_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body: new URLSearchParams({ sheet, ...data }),
+  });
+}
+
+/**
+ * Runs the sheet save and the email together. Counts as success if at least one worked,
+ * so a lead is never lost just because one of the two services is down.
+ */
+function submitEverywhere(sheetPromise, emailPromise) {
+  return Promise.allSettled([sheetPromise, emailPromise]).then(([sheetRes, emailRes]) => {
+    if (sheetRes.status === "rejected") console.error("Google Sheet error:", sheetRes.reason);
+    if (emailRes.status === "rejected") console.error("EmailJS error:", emailRes.reason);
+    if (sheetRes.status === "rejected" && emailRes.status === "rejected") throw new Error("Both failed");
+  });
+}
 //for mobile menu
 const menuIcon = document.querySelector("#hamburger_menu");
 const navListElement = document.querySelector("#list");
@@ -164,15 +196,20 @@ if (contactForm) {
 
     showLoading(formWrapper, "#6c8bff");
 
-    emailjs.send(
-      "service_46rf23l",
-      "template_xoum21h",
-      {
+    submitEverywhere(
+      sendToSheet("Contacts", {
         name: name,
         phone: phone,
         email: email,
         message: message,
-      }
+        type: document.querySelector('input[name="options"]:checked')?.value || "",
+      }),
+      emailjs.send("service_46rf23l", "template_xoum21h", {
+        name: name,
+        phone: phone,
+        email: email,
+        message: message,
+      })
     )
       .then(() => {
         const capitalizedNames = name
@@ -235,12 +272,14 @@ if (newsletterForm) {
     showLoading(newsletterForm, "#fff");
 
     // sends you an email through EmailJS (same service as the contact form)
-    emailjs
-      .send(EMAILJS_SERVICE_ID, NEWSLETTER_TEMPLATE_ID, {
+    submitEverywhere(
+      sendToSheet("Newsletter", { email: email }),
+      emailjs.send(EMAILJS_SERVICE_ID, NEWSLETTER_TEMPLATE_ID, {
         name: "Newsletter Subscriber",
         email: email,
         message: `New newsletter subscription from: ${email}`,
       })
+    )
       .then(() => {
         newsletterForm.innerHTML = `<p class="confirmation_message" style="color: #fff; text-align: center;">You have successfully subscribed!</p>`;
       })
